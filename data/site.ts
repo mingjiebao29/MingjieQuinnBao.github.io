@@ -1,11 +1,13 @@
+import deployment from "./deployment.json";
+
 export const site = {
   name: "Mingjie Quinn Bao",
   chineseName: "鲍明颉",
-  url: "https://MingjieQuinnBao.github.io",
+  url: `${deployment.origin}${deployment.basePath}`,
   description:
     "Personal website of Mingjie Quinn Bao, a computer science undergraduate at Wuhan University working across trustworthy AI, security, systems, data, language, and machine perception.",
   links: {
-    GitHub: "https://github.com/MingjieQuinnBao",
+    GitHub: "https://github.com/mingjiebao29",
     Email: "",
     CV: "",
     "Google Scholar": "",

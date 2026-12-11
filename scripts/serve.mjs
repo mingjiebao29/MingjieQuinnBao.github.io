@@ -1,13 +1,18 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
+import deployment from "../data/deployment.json" with { type: "json" };
+
 const root = resolve("out");
+const { basePath } = deployment;
+const port = Number(process.env.PREVIEW_PORT ?? 4173);
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".wav": "audio/wav",
   ".xml": "application/xml",
   ".txt": "text/plain",
 };
@@ -16,6 +21,16 @@ http
     try {
       const url = new URL(req.url, "http://localhost");
       let path = decodeURIComponent(url.pathname);
+      if (basePath && (path === "/" || path === basePath)) {
+        res.writeHead(302, { Location: `${basePath}/${url.search}` }).end();
+        return;
+      }
+      if (basePath && !path.startsWith(`${basePath}/`)) {
+        res.writeHead(404, { "Content-Type": "text/html" });
+        res.end(await readFile(resolve(root, "404.html")));
+        return;
+      }
+      path = path.slice(basePath.length);
       if (!extname(path)) path = path.replace(/\/$/, "") + "/index.html";
       const file = resolve(root, "." + path);
       if (!file.startsWith(root + sep)) {
@@ -32,4 +47,4 @@ http
       res.end(await readFile(resolve(root, "404.html")));
     }
   })
-  .listen(4173, "127.0.0.1");
+  .listen(port, "127.0.0.1");

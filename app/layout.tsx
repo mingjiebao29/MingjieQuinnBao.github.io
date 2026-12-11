@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/Editorial";
+import deployment from "@/data/deployment.json";
 import { site } from "@/data/site";
 import "@/styles/globals.css";
 export const metadata: Metadata = {
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     url: site.url,
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    images: [{ url: `${site.url}/og.png`, width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: `${deployment.basePath}/icon.svg` },
 };
 export default function RootLayout({
   children,
